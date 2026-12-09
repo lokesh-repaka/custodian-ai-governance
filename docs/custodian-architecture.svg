@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1030" width="1400" height="1030" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke"/></marker></defs>
+<rect x="320" y="15" width="760" height="56" rx="10" fill="#e7f5ff" stroke="#1864ab" stroke-width="2"/>
+<g transform="translate(340,25) scale(1.500)" fill="none" stroke="#1864ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></g>
+<text x="725.0" y="50.7" font-size="26" font-weight="600" fill="#1864ab" text-anchor="middle">AI Governance in Custodian (6-Layer Architecture)</text>
+<rect x="30" y="90" width="1340" height="145" rx="10" fill="#f8fbff" stroke="#1971c2" stroke-width="2"/>
+<rect x="42" y="100" width="155" height="125" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+<text x="119.5" y="122.2" font-size="15" font-weight="600" fill="#1971c2" text-anchor="middle">LAYER 1</text>
+<g transform="translate(98,136) scale(1.500)" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/></g>
+<text x="119.5" y="191.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Identity</text>
+<text x="119.5" y="208.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,106) scale(0.917)" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></g>
+<text x="246" y="119.3" font-size="14" font-weight="600" fill="#1971c2" text-anchor="start">Human login -&gt; Keycloak</text>
+<text x="465" y="119.3" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Verifies logged-in human &amp; RBAC roles (AP / Controller / CFO)</text>
+<line x1="215" y1="141.66666666666666" x2="1005" y2="141.66666666666666" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,147.66666666666666) scale(0.917)" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="2"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><line x1="12" y1="3" x2="12" y2="7"/></g>
+<text x="246" y="161.0" font-size="14" font-weight="600" fill="#1971c2" text-anchor="start">Agent identity -&gt; SPIRE</text>
+<text x="465" y="161.0" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Issues cryptographic X.509 SVID badge; fails closed if missing</text>
+<line x1="215" y1="183.33333333333331" x2="1005" y2="183.33333333333331" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,189.33333333333331) scale(0.917)" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+<text x="246" y="202.6" font-size="14" font-weight="600" fill="#1971c2" text-anchor="start">Secrets vault -&gt; Infisical</text>
+<text x="465" y="202.7" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Fetches LEDGER_API_KEY JIT via Universal Auth (not in env)</text>
+<rect x="1025" y="100" width="330" height="125" rx="10" fill="#ffffff" stroke="#1971c2" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="112" width="88" height="52" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+<text x="1084.0" y="134.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">User</text>
+<text x="1084.0" y="149.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Login</text>
+<line x1="1128" y1="138" x2="1145" y2="138" stroke="#1971c2" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="112" width="88" height="52" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+<text x="1189.0" y="134.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">SPIRE</text>
+<text x="1189.0" y="149.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">SVID</text>
+<line x1="1233" y1="138" x2="1250" y2="138" stroke="#1971c2" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="112" width="88" height="52" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+<text x="1294.0" y="134.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Infisical</text>
+<text x="1294.0" y="149.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Vault</text>
+<text x="1190.0" y="208.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">No valid identity, no action</text>
+<rect x="30" y="249" width="1340" height="145" rx="10" fill="#f8fff9" stroke="#2b8a3e" stroke-width="2"/>
+<rect x="42" y="259" width="155" height="125" rx="10" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1"/>
+<text x="119.5" y="281.2" font-size="15" font-weight="600" fill="#2b8a3e" text-anchor="middle">LAYER 2</text>
+<g transform="translate(98,295) scale(1.500)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></g>
+<text x="119.5" y="350.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Data</text>
+<text x="119.5" y="367.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,265) scale(0.917)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></g>
+<text x="246" y="278.3" font-size="14" font-weight="600" fill="#2b8a3e" text-anchor="start">OpenMetadata</text>
+<text x="465" y="278.4" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Catalogs invoices, vendors &amp; ledger tables with sensitivity tags</text>
+<line x1="215" y1="300.6666666666667" x2="1005" y2="300.6666666666667" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,306.6666666666667) scale(0.917)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></g>
+<text x="246" y="320.0" font-size="14" font-weight="600" fill="#2b8a3e" text-anchor="start">Presidio</text>
+<text x="465" y="320.0" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Redacts PII (accounts, contacts) before writing audit logs</text>
+<line x1="215" y1="342.33333333333337" x2="1005" y2="342.33333333333337" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,348.3333333333333) scale(0.917)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></g>
+<text x="246" y="361.6" font-size="14" font-weight="600" fill="#2b8a3e" text-anchor="start">Great Expectations</text>
+<text x="465" y="361.7" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Validates SROIE / CORD invoice schema &amp; amount bounds</text>
+<rect x="1025" y="259" width="330" height="125" rx="10" fill="#ffffff" stroke="#2b8a3e" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="271" width="88" height="52" rx="10" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1"/>
+<text x="1084.0" y="293.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Raw</text>
+<text x="1084.0" y="308.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Invoice</text>
+<line x1="1128" y1="297" x2="1145" y2="297" stroke="#2b8a3e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="271" width="88" height="52" rx="10" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1"/>
+<text x="1189.0" y="293.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Presidio</text>
+<text x="1189.0" y="308.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Redacted</text>
+<line x1="1233" y1="297" x2="1250" y2="297" stroke="#2b8a3e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="271" width="88" height="52" rx="10" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1"/>
+<text x="1294.0" y="293.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">GE</text>
+<text x="1294.0" y="308.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Checked</text>
+<text x="1190.0" y="367.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">Cataloged &amp; PII-safe audit trail</text>
+<rect x="30" y="408" width="1340" height="145" rx="10" fill="#fbf9ff" stroke="#5f3dc4" stroke-width="2"/>
+<rect x="42" y="418" width="155" height="125" rx="10" fill="#f3f0ff" stroke="#5f3dc4" stroke-width="1"/>
+<text x="119.5" y="440.2" font-size="15" font-weight="600" fill="#5f3dc4" text-anchor="middle">LAYER 3</text>
+<g transform="translate(98,454) scale(1.500)" fill="none" stroke="#5f3dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></g>
+<text x="119.5" y="509.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Model</text>
+<text x="119.5" y="526.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,424) scale(0.917)" fill="none" stroke="#5f3dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g>
+<text x="246" y="437.3" font-size="14" font-weight="600" fill="#5f3dc4" text-anchor="start">LiteLLM Proxy</text>
+<text x="465" y="437.4" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Single AI gateway: per-agent daily budgets, Gemini + Groq routing</text>
+<line x1="215" y1="459.6666666666667" x2="1005" y2="459.6666666666667" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,465.6666666666667) scale(0.917)" fill="none" stroke="#5f3dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></g>
+<text x="246" y="479.0" font-size="14" font-weight="600" fill="#5f3dc4" text-anchor="start">MLflow Registry</text>
+<text x="465" y="479.0" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Tracks prompt versions; promotes only @production-gated prompts</text>
+<line x1="215" y1="501.33333333333337" x2="1005" y2="501.33333333333337" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,507.3333333333333) scale(0.917)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></g>
+<text x="246" y="520.6" font-size="14" font-weight="600" fill="#5f3dc4" text-anchor="start">DeepEval Gate</text>
+<text x="465" y="520.7" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Deterministic accuracy check across 60 held-out SROIE invoices</text>
+<rect x="1025" y="418" width="330" height="125" rx="10" fill="#ffffff" stroke="#5f3dc4" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="430" width="88" height="52" rx="10" fill="#f3f0ff" stroke="#5f3dc4" stroke-width="1"/>
+<text x="1084.0" y="459.9" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">4 Agents</text>
+<line x1="1128" y1="456" x2="1145" y2="456" stroke="#5f3dc4" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="430" width="88" height="52" rx="10" fill="#f3f0ff" stroke="#5f3dc4" stroke-width="1"/>
+<text x="1189.0" y="452.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">LiteLLM</text>
+<text x="1189.0" y="467.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Gateway</text>
+<line x1="1233" y1="456" x2="1250" y2="456" stroke="#5f3dc4" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="430" width="88" height="52" rx="10" fill="#f3f0ff" stroke="#5f3dc4" stroke-width="1"/>
+<text x="1294.0" y="452.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">MLflow</text>
+<text x="1294.0" y="467.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">@prod</text>
+<text x="1190.0" y="526.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">No raw SDK keys inside agents</text>
+<rect x="30" y="567" width="1340" height="115" rx="10" fill="#fffaf5" stroke="#d9480f" stroke-width="2"/>
+<rect x="42" y="577" width="155" height="95" rx="10" fill="#fff4e6" stroke="#d9480f" stroke-width="1"/>
+<text x="119.5" y="599.2" font-size="15" font-weight="600" fill="#d9480f" text-anchor="middle">LAYER 4</text>
+<g transform="translate(98,613) scale(1.500)" fill="none" stroke="#d9480f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M3 7h18"/><path d="M6 7l-3 7h6l-3-7z"/><path d="M18 7l-3 7h6l-3-7z"/></g>
+<text x="119.5" y="668.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Policy</text>
+<text x="119.5" y="685.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,583) scale(0.917)" fill="none" stroke="#d9480f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></g>
+<text x="246" y="596.3" font-size="14" font-weight="600" fill="#d9480f" text-anchor="start">Cedar (.cedar)</text>
+<text x="465" y="596.4" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Static rules: approval thresholds, dual-approval, exclusive ledger write</text>
+<line x1="215" y1="624.5" x2="1005" y2="624.5" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,630.5) scale(0.917)" fill="none" stroke="#d9480f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
+<text x="246" y="643.8" font-size="14" font-weight="600" fill="#d9480f" text-anchor="start">Dogwood (.dw)</text>
+<text x="465" y="643.9" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Temporal rule: max 3 approvals to same vendor in 24h window</text>
+<rect x="1025" y="577" width="330" height="95" rx="10" fill="#ffffff" stroke="#d9480f" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="589" width="88" height="52" rx="10" fill="#fff4e6" stroke="#d9480f" stroke-width="1"/>
+<text x="1084.0" y="611.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">.cedar</text>
+<text x="1084.0" y="626.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Static</text>
+<line x1="1128" y1="615" x2="1145" y2="615" stroke="#d9480f" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="589" width="88" height="52" rx="10" fill="#fff4e6" stroke="#d9480f" stroke-width="1"/>
+<text x="1189.0" y="611.0" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">.dw</text>
+<text x="1189.0" y="626.0" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">24h Limit</text>
+<line x1="1233" y1="615" x2="1250" y2="615" stroke="#d9480f" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="589" width="88" height="52" rx="10" fill="#fff4e6" stroke="#d9480f" stroke-width="1"/>
+<text x="1294.0" y="611.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Allow /</text>
+<text x="1294.0" y="626.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Deny</text>
+<text x="1190.0" y="655.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">Dual-checked with capability manifests</text>
+<rect x="30" y="696" width="1340" height="175" rx="10" fill="#fff8f8" stroke="#c92a2a" stroke-width="2"/>
+<rect x="42" y="706" width="155" height="155" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="1"/>
+<text x="119.5" y="728.2" font-size="15" font-weight="600" fill="#c92a2a" text-anchor="middle">LAYER 5</text>
+<g transform="translate(98,742) scale(1.500)" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g>
+<text x="119.5" y="797.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Agent Runtime</text>
+<text x="119.5" y="814.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,712) scale(0.917)" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><line x1="7" y1="10" x2="10" y2="7"/><line x1="14" y1="7" x2="17" y2="10"/><line x1="17" y1="14" x2="14" y2="17"/></g>
+<text x="246" y="725.3" font-size="14" font-weight="600" fill="#c92a2a" text-anchor="start">LangGraph + Guardrail</text>
+<text x="465" y="725.4" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">4-agent durable PostgresSaver graph + prompt-injection scan</text>
+<line x1="215" y1="744.75" x2="1005" y2="744.75" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,750.75) scale(0.917)" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></g>
+<text x="246" y="764.0" font-size="14" font-weight="600" fill="#c92a2a" text-anchor="start">Instructor + Critic</text>
+<text x="465" y="764.1" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Strict Pydantic schemas, 0.75 confidence gate, Z-score anomaly &amp; dual critic</text>
+<line x1="215" y1="783.5" x2="1005" y2="783.5" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,789.5) scale(0.917)" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></g>
+<text x="246" y="802.8" font-size="14" font-weight="600" fill="#c92a2a" text-anchor="start">Sandboxed OCR</text>
+<text x="465" y="802.9" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Ephemeral Docker (--network none, read-only, non-root, Landlock)</text>
+<line x1="215" y1="822.25" x2="1005" y2="822.25" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,828.25) scale(0.917)" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></g>
+<text x="246" y="841.5" font-size="14" font-weight="600" fill="#c92a2a" text-anchor="start">Auto Kill-Switch</text>
+<text x="465" y="841.6" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Watchdog trips on stale heartbeats, 3+ denials, or canary vendor</text>
+<rect x="1025" y="706" width="330" height="155" rx="10" fill="#ffffff" stroke="#c92a2a" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="718" width="88" height="52" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="1"/>
+<text x="1084.0" y="740.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">OCR</text>
+<text x="1084.0" y="755.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Sandbox</text>
+<line x1="1128" y1="744" x2="1145" y2="744" stroke="#c92a2a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="718" width="88" height="52" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="1"/>
+<text x="1189.0" y="740.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Guardrail</text>
+<text x="1189.0" y="755.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">+ 4 Agents</text>
+<line x1="1233" y1="744" x2="1250" y2="744" stroke="#c92a2a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="718" width="88" height="52" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="1"/>
+<text x="1294.0" y="740.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Dry-Run</text>
+<text x="1294.0" y="755.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">+ Hold</text>
+<text x="1190.0" y="844.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">Capability manifests + 20s settlement hold</text>
+<rect x="30" y="885" width="1340" height="145" rx="10" fill="#f8faff" stroke="#364fc7" stroke-width="2"/>
+<rect x="42" y="895" width="155" height="125" rx="10" fill="#edf2ff" stroke="#364fc7" stroke-width="1"/>
+<text x="119.5" y="917.2" font-size="15" font-weight="600" fill="#364fc7" text-anchor="middle">LAYER 6</text>
+<g transform="translate(98,931) scale(1.500)" fill="none" stroke="#364fc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></g>
+<text x="119.5" y="986.3" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Operations</text>
+<text x="119.5" y="1003.8" font-size="14" font-weight="600" fill="#1e1e1e" text-anchor="middle">Governance</text>
+<g transform="translate(215,901) scale(0.917)" fill="none" stroke="#364fc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></g>
+<text x="246" y="914.3" font-size="14" font-weight="600" fill="#364fc7" text-anchor="start">OTel -&gt; Langfuse</text>
+<text x="465" y="914.4" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Standardized gen_ai.* traces &amp; token/cost analytics (ClickHouse)</text>
+<line x1="215" y1="936.6666666666666" x2="1005" y2="936.6666666666666" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,942.6666666666666) scale(0.917)" fill="none" stroke="#d9480f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-2 3-4 3 1-2 1-4 0-6z"/></g>
+<text x="246" y="956.0" font-size="14" font-weight="600" fill="#364fc7" text-anchor="start">Prometheus + Grafana</text>
+<text x="465" y="956.0" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">Real-time metrics, spend tracking &amp; governance alert dashboards</text>
+<line x1="215" y1="978.3333333333333" x2="1005" y2="978.3333333333333" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6,4"/>
+<g transform="translate(215,984.3333333333334) scale(0.917)" fill="none" stroke="#364fc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g>
+<text x="246" y="997.6" font-size="14" font-weight="600" fill="#364fc7" text-anchor="start">Tamper-Proof Audit</text>
+<text x="465" y="997.7" font-size="13" font-weight="400" fill="#343a40" text-anchor="start">SHA-256 hash chain + MinIO Object Lock (WORM) + continuous watchdog</text>
+<rect x="1025" y="895" width="330" height="125" rx="10" fill="#ffffff" stroke="#364fc7" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1040" y="907" width="88" height="52" rx="10" fill="#edf2ff" stroke="#364fc7" stroke-width="1"/>
+<text x="1084.0" y="936.9" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Event</text>
+<line x1="1128" y1="933" x2="1145" y2="933" stroke="#364fc7" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1145" y="907" width="88" height="52" rx="10" fill="#edf2ff" stroke="#364fc7" stroke-width="1"/>
+<text x="1189.0" y="929.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">SHA-256</text>
+<text x="1189.0" y="944.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">Chain</text>
+<line x1="1233" y1="933" x2="1250" y2="933" stroke="#364fc7" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1250" y="907" width="88" height="52" rx="10" fill="#edf2ff" stroke="#364fc7" stroke-width="1"/>
+<text x="1294.0" y="929.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">MinIO</text>
+<text x="1294.0" y="944.4" font-size="12" font-weight="600" fill="#1e1e1e" text-anchor="middle">WORM</text>
+<text x="1190.0" y="1003.4" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">Watchdog catches &amp; logs tampering 24/7</text>
+</svg>

@@ -6,11 +6,14 @@ separate set of guardrails watches everything the agents do and can prove,
 after the fact, exactly what happened and why.
 
 More precisely: a governed multi-agent finance operations platform —
-autonomous invoice extraction, fraud/risk scoring, approval routing, and
-vendor payment execution, wrapped in six real governance layers (Identity,
-Data, Model, Policy, Agent Runtime, Operations). See
-[custodian-architecture-clean.excalidraw](docs/custodian-architecture-clean.excalidraw)
-for the 6-layer architecture diagram.
+autonomous invoice extraction, hybrid statistical + LLM anomaly/fraud scoring
+(z-score spikes, threshold structuring, round-number & duplicate detection),
+approval routing, and vendor payment execution, wrapped in six real governance
+layers (Identity, Data, Model, Policy, Agent Runtime, Operations).
+
+![Custodian 6-Layer AI Governance Architecture](docs/custodian-architecture.svg)
+
+*(Editable source: [custodian-architecture-clean.excalidraw](docs/custodian-architecture-clean.excalidraw))*
 
 ## 1. Prerequisites
 
