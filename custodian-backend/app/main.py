@@ -132,11 +132,15 @@ def list_runs(limit: int = 50):
     """Thread listing straight from the checkpointer's own Postgres table
     (LangGraph has no generic list-threads call); each thread's state is
     read back through the same get_state() path /runs/{id} uses."""
+    graph = get_graph()
     db_uri = (
         f"postgresql://custodian_backend:{os.environ['PGPASS_CUSTODIAN_BACKEND']}"
         f"@{os.environ.get('POSTGRES_HOST', 'postgres')}:{os.environ.get('POSTGRES_PORT', '5432')}/custodian_backend"
     )
     with psycopg.connect(db_uri) as conn, conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('public.checkpoints')")
+        if cur.fetchone()[0] is None:
+            return {"runs": []}
         cur.execute(
             "SELECT thread_id, max(checkpoint_id) FROM checkpoints GROUP BY thread_id "
             "ORDER BY max(checkpoint_id) DESC LIMIT %s",
@@ -144,7 +148,6 @@ def list_runs(limit: int = 50):
         )
         thread_ids = [row[0] for row in cur.fetchall()]
 
-    graph = get_graph()
     runs = []
     for thread_id in thread_ids:
         snapshot = graph.get_state({"configurable": {"thread_id": thread_id}})

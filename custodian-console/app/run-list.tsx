@@ -64,22 +64,25 @@ export function RunList() {
 
   if (error) return <p className="rounded-lg border border-red-800 bg-red-950/50 p-4 text-sm text-red-300">Failed to load runs: {error}</p>;
   if (runs === null) return <p className="text-sm text-slate-400">Loading live pipeline state...</p>;
-  if (runs.length === 0) return (
-    <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-400">
-      No invoices processed yet. Click <span className="font-medium text-white">+ Submit Invoice</span> above to run your first invoice.
-    </div>
-  );
 
   const settledCount = runs.filter((r) => r.task_state === "settled").length;
   const pendingCount = runs.filter((r) => r.task_state === "pending_human").length;
   const blockedCount = runs.filter((r) => ["blocked", "rejected", "failed"].includes(r.task_state ?? "")).length;
+  const anomalyCount = runs.filter((r) => r.anomalies?.is_anomalous).length;
+  const totalVolume = runs.reduce((acc, r) => acc + (r.extraction?.total ?? 0), 0);
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <div className="text-xs font-medium text-slate-400">Total Processed</div>
           <div className="mt-1 text-2xl font-semibold text-white">{runs.length}</div>
+        </div>
+        <div className="rounded-xl border border-blue-900/50 bg-blue-950/20 p-4">
+          <div className="text-xs font-medium text-blue-300">Total Volume</div>
+          <div className="mt-1 text-2xl font-semibold tabular-nums text-blue-100">
+            ${totalVolume.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
         </div>
         <div className="rounded-xl border border-emerald-900/50 bg-emerald-950/20 p-4">
           <div className="text-xs font-medium text-emerald-300">Paid &amp; Settled</div>
@@ -90,11 +93,18 @@ export function RunList() {
           <div className="mt-1 text-2xl font-semibold text-amber-200">{pendingCount}</div>
         </div>
         <div className="rounded-xl border border-red-900/50 bg-red-950/20 p-4">
-          <div className="text-xs font-medium text-red-300">Blocked / Flagged</div>
-          <div className="mt-1 text-2xl font-semibold text-red-200">{blockedCount}</div>
+          <div className="text-xs font-medium text-red-300">Blocked / Anomalies</div>
+          <div className="mt-1 text-2xl font-semibold text-red-200">
+            {blockedCount} <span className="text-xs font-normal text-red-300/80">({anomalyCount} flagged)</span>
+          </div>
         </div>
       </div>
 
+      {runs.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-400">
+          No invoices processed yet. Click <span className="font-medium text-white">+ Submit Invoice</span> above to run your first invoice.
+        </div>
+      ) : (
       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/40">
         <table className="w-full text-sm">
           <thead>
@@ -153,6 +163,7 @@ export function RunList() {
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }
