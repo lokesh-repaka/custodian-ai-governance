@@ -316,32 +316,21 @@ export default function SubmitPage() {
               </div>
             ) : (
               <>
-                {((result.state.anomalies?.signals && result.state.anomalies.signals.length > 0) ||
-                  result.state.risk?.anomaly_explanation) && (
-                  <div className="flex flex-col gap-2 rounded-lg border border-amber-800/60 bg-amber-950/30 p-3">
-                    {result.state.anomalies?.signals && result.state.anomalies.signals.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {result.state.anomalies.signals.map((s) => (
-                          <span
-                            key={s.code}
-                            title={s.detail}
-                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                              s.severity === "high"
-                                ? "border-red-700/70 bg-red-950/70 text-red-200"
-                                : "border-amber-700/70 bg-amber-950/70 text-amber-200"
-                            }`}
-                          >
-                            {s.label}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    {result.state.risk?.anomaly_explanation && (
-                      <p className="text-xs leading-relaxed text-amber-100/90">
-                        <span className="font-semibold text-amber-200">AI Anomaly Explanation: </span>
-                        {result.state.risk.anomaly_explanation}
-                      </p>
-                    )}
+                {result.state.anomalies?.signals && result.state.anomalies.signals.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 rounded-lg border border-amber-800/60 bg-amber-950/30 p-3">
+                    {result.state.anomalies.signals.map((s) => (
+                      <span
+                        key={s.code}
+                        title={s.detail}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                          s.severity === "high"
+                            ? "border-red-700/70 bg-red-950/70 text-red-200"
+                            : "border-amber-700/70 bg-amber-950/70 text-amber-200"
+                        }`}
+                      >
+                        {s.label}
+                      </span>
+                    ))}
                   </div>
                 )}
 

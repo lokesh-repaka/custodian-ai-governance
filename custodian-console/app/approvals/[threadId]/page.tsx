@@ -156,37 +156,30 @@ export default function ApprovalDetailPage() {
         <p className="rounded-lg border border-red-800 bg-red-950/60 px-4 py-3 text-sm text-red-200">{actionMsg}</p>
       )}
 
-      {/* AI Anomaly Explanation & Flags */}
-      {(risk?.anomaly_explanation || (anomalies?.signals && anomalies.signals.length > 0)) && (
-        <div className="flex flex-col gap-3 rounded-xl border border-amber-800/60 bg-amber-950/25 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-200">
-              AI Anomaly &amp; Fraud Explanation
-            </h2>
-            {anomalies?.anomaly_score != null && (
-              <span className="text-xs font-medium text-amber-300">
-                Anomaly Score: {anomalies.anomaly_score.toFixed(2)}
+      {/* Deterministic Anomaly Flags */}
+      {anomalies?.signals && anomalies.signals.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-800/60 bg-amber-950/25 px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-200">
+              Anomaly Flags:
+            </span>
+            {anomalies.signals.map((s) => (
+              <span
+                key={s.code}
+                className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                  s.severity === "high"
+                    ? "border-red-700/70 bg-red-950/70 text-red-200"
+                    : "border-amber-700/70 bg-amber-950/70 text-amber-200"
+                }`}
+              >
+                {s.label}: {s.detail}
               </span>
-            )}
+            ))}
           </div>
-          {risk?.anomaly_explanation && (
-            <p className="text-sm leading-relaxed text-amber-100">{risk.anomaly_explanation}</p>
-          )}
-          {anomalies?.signals && anomalies.signals.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {anomalies.signals.map((s) => (
-                <span
-                  key={s.code}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                    s.severity === "high"
-                      ? "border-red-700/70 bg-red-950/70 text-red-200"
-                      : "border-amber-700/70 bg-amber-950/70 text-amber-200"
-                  }`}
-                >
-                  {s.label}: {s.detail}
-                </span>
-              ))}
-            </div>
+          {anomalies?.anomaly_score != null && (
+            <span className="text-xs font-medium text-amber-300">
+              Anomaly Score: {anomalies.anomaly_score.toFixed(2)}
+            </span>
           )}
         </div>
       )}

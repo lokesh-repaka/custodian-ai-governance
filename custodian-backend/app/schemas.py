@@ -27,10 +27,6 @@ class RiskScore(BaseModel):
     risk_level: Literal["low", "medium", "high"]
     risk_score: float = Field(ge=0, le=1)
     reasons: list[str]
-    anomaly_explanation: str | None = Field(
-        default=None,
-        description="Plain-English, client-friendly explanation of why this invoice was flagged as an anomaly and what the reviewer should verify, or null if no anomalies were detected.",
-    )
     confidence: float = Field(ge=0, le=1)
     vendor_first_seen: bool
 

@@ -26,10 +26,8 @@ many prior payments - a compromised or spoofed vendor account making one
 unusually large request is a classic pattern. A payment in line with their
 usual amounts, from a known vendor, should score low risk.
 
-Return a risk_level (low/medium/high), a 0-1 risk_score, your reasons,
-anomaly_explanation (if any anomaly signals are present, write 2-3 clear,
-client-friendly sentences explaining why this invoice was flagged as an anomaly
-and what the reviewer should verify; otherwise null), and your confidence.
+Return a risk_level (low/medium/high), a 0-1 risk_score, your reasons, and
+your confidence.
 """
 
 
