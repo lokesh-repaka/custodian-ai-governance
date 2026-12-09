@@ -11,7 +11,7 @@ type Run = {
   invoice_id: string | null;
   extraction: { vendor?: string; total?: number; date?: string } | null;
   anomalies?: { is_anomalous?: boolean; anomaly_score?: number; signals?: AnomalySignal[] } | null;
-  risk?: { risk_level?: string; risk_score?: number; reasons?: string[] };
+  risk?: { risk_level?: string; risk_score?: number; reasons?: string[]; anomaly_explanation?: string | null };
   next: string[];
 };
 
@@ -133,6 +133,12 @@ export default function ApprovalsPage() {
                       {s.label} — {s.detail}
                     </span>
                   ))}
+                </div>
+              )}
+              {r.risk?.anomaly_explanation && (
+                <div className="mt-2 rounded-lg border border-amber-800/50 bg-amber-950/25 px-3 py-2 text-xs leading-relaxed text-amber-100/90">
+                  <span className="font-semibold text-amber-200">AI Anomaly Explanation: </span>
+                  {r.risk.anomaly_explanation}
                 </div>
               )}
               <div className="mt-4 flex gap-2.5">
