@@ -105,7 +105,7 @@ export default function AuditPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-white">Tamper-Evident Audit Log</h1>
           <p className="mt-1 text-sm text-slate-400">
-            Cryptographically hash-chained events backed by immutable WORM object storage.
+            Tamper-proof activity history with locked backup copies for compliance.
           </p>
         </div>
         <button
@@ -126,8 +126,8 @@ export default function AuditPage() {
           }`}
         >
           {verify.valid
-            ? `Chain verified across all ${verify.entries_checked} entries (SHA-256 hash linkage and WORM object copies confirmed).`
-            : `Chain integrity FAILED: ${verify.breaks.map((b) => `#${b.id}: ${b.reason}`).join(" | ")}`}
+            ? `All ${verify.entries_checked} audit records verified — no tampering or unauthorized edits detected.`
+            : `Audit integrity check failed — potential tampering detected: ${verify.breaks.map((b) => `#${b.id}: ${b.reason}`).join(" | ")}`}
         </div>
       )}
 
@@ -189,11 +189,11 @@ export default function AuditPage() {
 
           <div className="grid gap-2 rounded-lg border border-slate-800/80 bg-slate-950/50 p-3 text-xs sm:grid-cols-2">
             <div className="truncate">
-              <span className="font-medium text-slate-400">Event Fingerprint (SHA-256): </span>
+              <span className="font-medium text-slate-400">Record Seal: </span>
               <span className="font-mono text-emerald-300">{selected.entry_hash}</span>
             </div>
             <div className="truncate">
-              <span className="font-medium text-slate-400">Linked Previous Hash: </span>
+              <span className="font-medium text-slate-400">Previous Record Seal: </span>
               <span className="font-mono text-slate-300">{selected.prev_hash}</span>
             </div>
           </div>
