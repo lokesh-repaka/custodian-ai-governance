@@ -66,20 +66,32 @@ def run(state: InvoiceRunState) -> InvoiceRunState:
     reasoning_effort = "low"
 
     client = get_client("risk-scoring")
+    messages = [{"role": "user", "content": RISK_PROMPT.format(
+        extraction=extraction, vendor_first_seen=vendor_first_seen,
+        vendor_payment_count=vendor_payment_count,
+        vendor_avg_amount=vendor_avg_amount, vendor_recent_amounts=vendor_recent_amounts,
+        anomaly_signals=anomalies["signals"],
+    )}]
     with llm_span("risk-scoring", model) as record_usage:
         result: RiskScore
-        result, completion = client.chat.completions.create_with_completion(
-            model=model,
-            response_model=RiskScore,
-            messages=[{"role": "user", "content": RISK_PROMPT.format(
-                extraction=extraction, vendor_first_seen=vendor_first_seen,
-                vendor_payment_count=vendor_payment_count,
-                vendor_avg_amount=vendor_avg_amount, vendor_recent_amounts=vendor_recent_amounts,
-                anomaly_signals=anomalies["signals"],
-            )}],
-            max_retries=2,
-            extra_body={"reasoning_effort": reasoning_effort},
-        )
+        try:
+            result, completion = client.chat.completions.create_with_completion(
+                model=model,
+                response_model=RiskScore,
+                messages=messages,
+                max_retries=2,
+                extra_body={"reasoning_effort": reasoning_effort},
+            )
+        except Exception:
+            if model == "custodian-routine":
+                raise
+            model = "custodian-routine"
+            result, completion = client.chat.completions.create_with_completion(
+                model=model,
+                response_model=RiskScore,
+                messages=messages,
+                max_retries=2,
+            )
         record_usage(completion)
     result_dict = result.model_dump()
     result_dict["vendor_first_seen"] = vendor_first_seen
