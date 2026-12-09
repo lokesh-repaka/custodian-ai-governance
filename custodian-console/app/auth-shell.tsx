@@ -13,7 +13,7 @@ const LINKS = [
   },
   {
     href: "/submit",
-    label: "Submit Invoice",
+    label: "Upload Invoice",
     icon: "M12 4v16m8-8H4",
   },
   {

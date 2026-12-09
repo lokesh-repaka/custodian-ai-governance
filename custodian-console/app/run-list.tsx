@@ -102,7 +102,7 @@ export function RunList() {
 
       {runs.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-400">
-          No invoices processed yet. Click <span className="font-medium text-white">+ Submit Invoice</span> above to run your first invoice.
+          No invoices processed yet. Click <span className="font-medium text-white">+ Upload Invoice</span> above to run your first invoice.
         </div>
       ) : (
       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/40">

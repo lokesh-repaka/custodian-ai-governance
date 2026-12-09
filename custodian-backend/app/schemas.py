@@ -3,12 +3,22 @@ from typing import Literal, TypedDict
 from pydantic import BaseModel, Field
 
 
+class InvoiceLineItem(BaseModel):
+    description: str = Field(description="Line item description")
+    qty: float | None = Field(default=None, description="Quantity, or null if not shown")
+    unit_price: float | None = Field(default=None, description="Unit price, or null if not shown")
+    amount: float | None = Field(default=None, description="Line total amount, or null if not shown")
+
+
 class ExtractedInvoice(BaseModel):
     """Instructor-validated typed output of the Extraction agent."""
     vendor: str | None = Field(description="Merchant/company name, or null if not present in the OCR text")
     date: str | None = Field(description="Transaction date as it appears, or null")
     address: str | None = Field(description="Merchant address, or null")
+    subtotal: float | None = Field(default=None, description="Subtotal before tax, or null")
+    tax: float | None = Field(default=None, description="Tax amount, or null")
     total: float | None = Field(description="Final total amount as a plain number, or null")
+    line_items: list[InvoiceLineItem] = Field(default_factory=list, description="Extracted line items from the invoice")
     confidence: float = Field(ge=0, le=1, description="Extraction confidence, 0-1")
 
 

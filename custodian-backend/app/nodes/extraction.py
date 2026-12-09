@@ -87,7 +87,13 @@ def run(state: InvoiceRunState) -> InvoiceRunState:
             # .replace, not .format: the real MLflow-registered production
             # prompt contains a literal JSON example with {"vendor": ...}
             # braces that .format() would choke on as unmatched fields.
-            messages=[{"role": "user", "content": EXTRACTION_PROMPT.replace("{ocr_text}", ocr_text)}],
+            messages=[{
+                "role": "user",
+                "content": (
+                    EXTRACTION_PROMPT.replace("{ocr_text}", ocr_text)
+                    + "\nAlso extract subtotal, tax, and all line_items (description, qty, unit_price, amount) if present."
+                ),
+            }],
             max_retries=2,
             extra_body={"reasoning_effort": "low"},
         )
