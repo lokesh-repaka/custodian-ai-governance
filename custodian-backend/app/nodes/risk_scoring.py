@@ -1,3 +1,4 @@
+from ..anomaly import detect_anomalies
 from ..capability import require_capability
 from ..control_plane_client import heartbeat
 from ..llm_clients import get_client
@@ -17,6 +18,7 @@ Vendor first seen: {vendor_first_seen}
 Vendor historical payment count: {vendor_payment_count}
 Vendor's average past payment amount: {vendor_avg_amount}
 Vendor's most recent past payment amounts (newest first): {vendor_recent_amounts}
+Deterministic anomaly signals: {anomaly_signals}
 
 Weigh amount-pattern consistency explicitly: a payment far above this
 vendor's normal amount is a real fraud signal, even for a known vendor with
@@ -55,6 +57,12 @@ def run(state: InvoiceRunState) -> InvoiceRunState:
     vendor_recent_amounts = lookup.get("recent_amounts") or []
     audit.append({"step": "vendor_lookup", "agent": "risk-scoring", "vendor": vendor_name, "result": lookup})
 
+    anomalies = detect_anomalies(state["invoice_id"], vendor_name, amount, lookup)
+    state["anomalies"] = anomalies
+    audit.append({"step": "anomaly_detection", "agent": "risk-scoring", "result": anomalies})
+    if anomalies["requires_human"]:
+        state["requires_human"] = True
+
     reasoning_effort = "low"
 
     client = get_client("risk-scoring")
@@ -67,6 +75,7 @@ def run(state: InvoiceRunState) -> InvoiceRunState:
                 extraction=extraction, vendor_first_seen=vendor_first_seen,
                 vendor_payment_count=vendor_payment_count,
                 vendor_avg_amount=vendor_avg_amount, vendor_recent_amounts=vendor_recent_amounts,
+                anomaly_signals=anomalies["signals"],
             )}],
             max_retries=2,
             extra_body={"reasoning_effort": reasoning_effort},

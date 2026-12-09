@@ -48,6 +48,7 @@ class InvoiceRunState(TypedDict, total=False):
     source: str
 
     extraction: dict
+    anomalies: dict
     risk: dict
     approval: dict
     critic: dict

@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+type AnomalySignal = { code: string; severity: string; label: string; detail: string };
+
 type Run = {
   thread_id: string;
   task_state: string | null;
   invoice_id: string | null;
   extraction: { vendor?: string; total?: number } | null;
+  anomalies?: { is_anomalous?: boolean; anomaly_score?: number; signals?: AnomalySignal[] } | null;
   requires_human: boolean;
   next: string[];
 };
@@ -100,6 +103,7 @@ export function RunList() {
               <th className="px-4 py-3">Vendor</th>
               <th className="px-4 py-3">Amount</th>
               <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Anomalies</th>
               <th className="px-4 py-3">Stage</th>
             </tr>
           </thead>
@@ -119,6 +123,27 @@ export function RunList() {
                   >
                     {STATE_LABEL[r.task_state ?? ""] ?? (r.task_state ?? "Unknown")}
                   </span>
+                </td>
+                <td className="px-4 py-3">
+                  {r.anomalies?.signals && r.anomalies.signals.length > 0 ? (
+                    <div className="flex flex-wrap gap-1">
+                      {r.anomalies.signals.map((s) => (
+                        <span
+                          key={s.code}
+                          title={s.detail}
+                          className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                            s.severity === "high"
+                              ? "border-red-700/70 bg-red-950/70 text-red-200"
+                              : "border-amber-700/70 bg-amber-950/70 text-amber-200"
+                          }`}
+                        >
+                          {s.label}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="text-xs text-slate-500">Clean</span>
+                  )}
                 </td>
                 <td className="px-4 py-3 text-xs text-slate-400">
                   {r.next.includes("human_review") ? "Awaiting human review" : r.next.join(", ") || "Completed"}

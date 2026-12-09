@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import { useSession, signIn } from "next-auth/react";
 
+type AnomalySignal = { code: string; severity: string; label: string; detail: string };
+
 type Run = {
   thread_id: string;
   task_state: string | null;
   invoice_id: string | null;
   extraction: { vendor?: string; total?: number; date?: string } | null;
+  anomalies?: { is_anomalous?: boolean; anomaly_score?: number; signals?: AnomalySignal[] } | null;
   risk?: { risk_level?: string; risk_score?: number; reasons?: string[] };
   next: string[];
 };
@@ -114,6 +117,24 @@ export default function ApprovalsPage() {
                   <div className="mt-0.5 text-xs text-slate-300">{r.risk?.reasons?.join("; ") ?? "-"}</div>
                 </div>
               </div>
+              {r.anomalies?.signals && r.anomalies.signals.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2">
+                  <span className="text-xs font-medium text-slate-400">Anomaly Flags:</span>
+                  {r.anomalies.signals.map((s) => (
+                    <span
+                      key={s.code}
+                      title={s.detail}
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                        s.severity === "high"
+                          ? "border-red-700/70 bg-red-950/70 text-red-200"
+                          : "border-amber-700/70 bg-amber-950/70 text-amber-200"
+                      }`}
+                    >
+                      {s.label} — {s.detail}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div className="mt-4 flex gap-2.5">
                 <button
                   disabled={busy === r.thread_id}

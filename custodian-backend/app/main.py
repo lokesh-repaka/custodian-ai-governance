@@ -155,6 +155,7 @@ def list_runs(limit: int = 50):
             "task_state": snapshot.values.get("task_state"),
             "invoice_id": snapshot.values.get("invoice_id"),
             "extraction": snapshot.values.get("extraction"),
+            "anomalies": snapshot.values.get("anomalies"),
             "risk": snapshot.values.get("risk"),
             "requires_human": snapshot.values.get("requires_human", False),
             "next": list(snapshot.next),
